@@ -1,0 +1,28 @@
+{
+  "motor": [
+    {
+    "name" : "right_front",
+    "hip": 3,
+    "thigh": 2,
+    "calf": 1,
+  },
+  {
+    "name" : "left_front",
+    "hip": 4,
+    "thigh": 5,
+    "calf": 6,
+  },
+  {
+    "name" : "right_back",
+    "hip": 7,
+    "thigh": 8,
+    "calf": 9,
+  },
+  {
+    "name" : "left_back",
+    "hip": 10,
+    "thigh": 11,
+    "calf": 12,
+  },
+  ]
+}

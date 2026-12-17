@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Virtual environment (recreate with: python -m venv venv && venv\Scripts\pip install -r requirements.txt)
+venv/
+.venv/
+
+# Automatic calibration backups written by the dashboard (URDF/joint_mapping.json is kept)
+URDF/calib_backups/
+
+# Editors and OS
+.vscode/
+.idea/
+.claude/
+*.swp
+Thumbs.db
+.DS_Store

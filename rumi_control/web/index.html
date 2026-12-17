@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rumi Control · MX-64 over USB-RS485</title>
+<link rel="stylesheet" href="/web/style.css">
+<script type="importmap">
+{ "imports": {
+    "three": "/vendor/three/build/three.module.js",
+    "three/addons/": "/vendor/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<header>
+  <div class="brand"><b>RUMI</b><span>12 × Dynamixel MX-64 · USB-RS485</span></div>
+  <div class="conn">
+    <select id="port" title="Serial port of the USB-RS485 adapter"></select>
+    <button id="refreshPorts" class="small" title="Refresh the port list">↻</button>
+    <select id="baud" title="Baud rate (Auto tries the usual rates)">
+      <option value="">Auto baud</option><option>57600</option><option>115200</option><option>1000000</option>
+      <option>2000000</option><option>3000000</option><option>4000000</option><option>9600</option>
+    </select>
+    <select id="protocol" title="Dynamixel protocol: MX-64 ships with 1.0, MX-64(2.0) firmware uses 2.0">
+      <option value="">Auto protocol</option><option value="2">Protocol 2.0</option><option value="1">Protocol 1.0</option>
+    </select>
+    <label class="chk" title="Simulated motors on a virtual bus: try everything without the robot"><input type="checkbox" id="sim"> Simulate</label>
+    <button id="connectBtn" class="primary">Connect</button>
+  </div>
+  <span id="connChip" class="chip">not connected</span>
+  <span id="busy"></span>
+  <div class="spacer"></div>
+  <div class="power">
+    <button id="torqueOn" class="warn" title="Hold position on every calibrated joint">Torque ON</button>
+    <button id="torqueOff" title="Release all joints (the robot goes limp)">Torque OFF</button>
+    <button id="estop" title="Emergency stop: broadcast torque off to every motor (key: Esc)">E-STOP</button>
+  </div>
+</header>
+
+<main>
+  <div class="card">
+    <div class="head">
+      <h2>URDF · live pose</h2>
+      <span class="muted" id="urdfName"></span>
+      <div class="spacer"></div>
+      <label class="chk"><input type="checkbox" id="optGhost" checked> Ghost</label>
+      <label class="chk"><input type="checkbox" id="optLabels" checked> Motor IDs</label>
+      <button class="small" id="resetView">Reset view</button>
+    </div>
+    <div id="viewer">
+      <div class="placeholder" id="viewerMsg">Loading the 3-D model…</div>
+      <div id="selinfo"></div>
+      <div class="vlegend">solid = measured · ghost = <span id="ghostWhat">command</span> · label = motor ID (green online, orange torque on, red fault/offline) · drag to orbit, click a part</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="tabs" id="tabs">
+      <button data-tab="status" class="active">Status</button>
+      <button data-tab="control">Control</button>
+      <button data-tab="calib">Calibrate</button>
+      <button data-tab="motors">Motors &amp; IDs</button>
+      <button data-tab="urdf">URDF</button>
+    </div>
+    <div class="tabbody">
+      <!-- STATUS -->
+      <div class="tab active" id="tab-status">
+        <div class="tiles" id="tiles"></div>
+        <table class="t" id="statusTable">
+          <thead><tr><th>Joint</th><th class="num">ID</th><th>Torque</th><th class="num">Angle°</th><th class="num">Cmd°</th>
+            <th class="num">Raw</th><th class="num">Vel rad/s</th><th class="num">Current A</th><th class="num" title="Motor output in % of its maximum (Present PWM / PWM Limit on Protocol 2.0, Present Load on 1.0). An MX-64 that stays at 100 % trips with an overload error.">Load %</th><th class="num">V</th>
+            <th class="num">°C</th><th>Mode</th><th>Errors</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <!-- CONTROL -->
+      <div class="tab" id="tab-control">
+        <section>
+          <h3>Poses</h3>
+          <div class="poses" id="poseButtons"></div>
+          <div class="slider" style="margin-top:8px"><span class="name">Duration</span>
+            <input type="range" id="poseTime" min="0.5" max="5" step="0.1" value="2"><span class="val" id="poseTimeVal">2.0 s</span></div>
+          <p class="note">Smooth minimum-jerk moves. Turn torque on first; joints without torque are skipped.
+            <b>stand</b> is balanced: its feet are placed so the centre of mass is over their middle and every leg carries
+            the same load. <b>rest</b> is the lowest pose with the same feet.</p>
+          <div class="row" style="margin-top:6px"><button id="lieDown" class="warn">Lie down, then torque off</button>
+            <span class="note">Lowers the body to <b>rest</b> with the feet kept in place, then switches torque off.</span></div>
+          <p class="note" id="motionReport"></p>
+        </section>
+        <section>
+          <h3>Body pose (inverse kinematics, feet stay put)</h3>
+          <div id="bodySliders"></div>
+          <div class="row"><button id="bodyReset" class="small">Reset to stand</button>
+            <span class="note">Start from <b>stand</b>. Changes are applied as you drag.</span></div>
+        </section>
+        <section>
+          <h3>Trot <span class="badge warn">experimental</span></h3>
+          <div id="gaitSliders"></div>
+          <div class="row"><button id="gaitStart" class="good">Start trot</button><button id="gaitStop">Stop</button>
+            <span id="gaitInfo" class="note"></span></div>
+          <p class="note">Open-loop diagonal trot from the stand pose. Hold the robot or use a harness the first time;
+            needs a fast bus (1 Mbps, return delay 0, FTDI latency 1 ms).</p>
+        </section>
+        <section>
+          <h3>Joints</h3>
+          <div class="legs" id="jointSliders"></div>
+          <div class="row" style="margin-top:8px">
+            <span class="note">Max joint speed</span><input type="number" id="maxSpeed" step="0.5" min="0.5" max="7"> rad/s
+            <span class="note">Motor profile speed</span><input type="number" id="profileSpeed" step="0.5" min="0.5" max="6.5"> rad/s
+            <button id="saveSettings" class="small">Apply</button>
+          </div>
+        </section>
+        <section>
+          <h3>Overload protection</h3>
+          <div class="row">
+            <span class="note">On a fault</span>
+            <select id="faultAction"><option value="lie_down">lie down, then torque off</option>
+              <option value="hold">stop and hold position</option><option value="release">torque off at once</option></select>
+            <span class="note">Fault at</span><input type="number" id="effortStop" min="10" max="100" step="5"> %
+            <span class="note">for</span><input type="number" id="effortTime" min="0.1" max="5" step="0.1"> s
+            <span class="note">Warn at</span><input type="number" id="effortWarn" min="10" max="100" step="5"> %
+            <button id="saveProtection" class="small">Apply</button>
+          </div>
+          <p class="note"><b>Load %</b> is each motor's output in % of its maximum. An MX-64 that stays at full output
+            trips with an <b>overload</b> error and drops its leg, so a joint held above the fault level is handled first.
+            Faults (overload, a motor that lost torque or stopped answering, overheating, low supply) are handled once,
+            when they appear; after that the controls work again.</p>
+        </section>
+      </div>
+
+      <!-- CALIBRATE -->
+      <div class="tab" id="tab-calib">
+        <div id="dirBanner"></div>
+        <div id="wrapBox"></div>
+        <section class="grid2">
+          <div class="box">
+            <b>1 · Release</b>
+            <p class="note">Torque off so you can move the joints by hand. Support the robot first.</p>
+            <button id="calTorqueOff">Torque OFF (all)</button>
+          </div>
+          <div class="box">
+            <b>2 · Zero pose</b>
+            <p class="note">Every joint at 0 in the URDF: leg plane vertical (hip 0), thigh pointing straight back,
+              calf folded forward under it. Match the blue ghost.</p>
+            <label class="chk"><input type="checkbox" id="showRef" checked> Show zero pose ghost</label>
+            <button id="simPlace" class="small" style="display:none">Sim: place robot by hand</button>
+          </div>
+          <div class="box">
+            <b>3 · Capture zero</b>
+            <p class="note">Stores each motor's reading as that joint's zero. A joint already at 0° reads ≈0°.</p>
+            <button id="captureAll" class="primary">Capture all 12</button>
+          </div>
+          <div class="box">
+            <b>4 · Check directions, then save</b>
+            <p class="note">Move a joint by hand: the model must move the same way, otherwise use <i>Test +</i> or <i>Flip</i>.</p>
+            <button id="calSave" class="good">Save to joint_mapping.json</button> <button id="calReload" class="small">Reload file</button>
+            <div id="calDirty" class="note"></div>
+          </div>
+        </section>
+        <table class="t" id="calTable">
+          <thead><tr><th>Joint</th><th class="num">ID</th><th class="num">Angle°</th><th class="num">Raw</th><th class="num">Zero°</th>
+            <th class="num">Dir</th><th>State</th><th>+ direction</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <!-- MOTORS -->
+      <div class="tab" id="tab-motors">
+        <section>
+          <h3>Motor ID map <span class="muted" style="text-transform:none;letter-spacing:0">(assign_motor.yaml) · click a motor to blink its LED</span></h3>
+          <div class="idmap" id="idmap"></div>
+        </section>
+        <section class="grid2">
+          <div class="box">
+            <b>Scan the bus</b>
+            <div class="row" style="margin:6px 0">
+              <label class="chk"><input type="checkbox" class="scanProto" value="2" checked> Protocol 2.0</label>
+              <label class="chk"><input type="checkbox" class="scanProto" value="1" checked> Protocol 1.0</label>
+            </div>
+            <div class="row" id="scanBauds" style="margin-bottom:6px"></div>
+            <div class="row">IDs 0 to <input type="number" id="scanMax" value="30" min="1" max="252"><button id="scanBtn" class="primary">Scan</button></div>
+            <p class="note">Torque must be off. Protocol 1.0 pings each ID (~35 ms per ID and baud rate).</p>
+          </div>
+          <div class="box">
+            <b>Change a motor ID</b>
+            <div class="row" style="margin:6px 0">ID <input type="number" id="oldId" min="0" max="252"> → <input type="number" id="newId" min="0" max="252">
+              <button id="setIdBtn" class="warn">Change</button></div>
+            <b>Assign a new motor to a joint</b>
+            <div class="row" style="margin:6px 0"><select id="assignJoint"></select><button id="assignFind">Find it</button></div>
+            <div id="assignInfo" class="note">Connect only the new motor (factory ID 1) to the bus, then press Find.</div>
+          </div>
+          <div class="box">
+            <b>Baud rate</b>
+            <div class="row" style="margin:6px 0"><select id="newBaud"></select><button id="setBaudBtn" class="warn">Apply to all online motors</button></div>
+            <p class="note">1 Mbps gives a ~50 Hz loop with 12 motors; 57600 (factory) gives ~8 Hz.</p>
+          </div>
+          <div class="box">
+            <b>Setup for Rumi (EEPROM)</b>
+            <p class="note">Extended position (multi-turn) mode lets joints cross the motor's 0/360° point;
+              return delay 0 µs speeds up the bus. Torque goes off.</p>
+            <div class="row">Return delay <input type="number" id="retDelay" value="0" min="0" max="508"> µs
+              <button id="setupBtn" class="warn">Configure all online motors</button></div>
+          </div>
+        </section>
+        <section>
+          <h3>Scan results</h3>
+          <div id="scanResults" class="note">No scan yet.</div>
+        </section>
+      </div>
+
+      <!-- URDF -->
+      <div class="tab" id="tab-urdf">
+        <section><div class="tiles" id="urdfTiles"></div></section>
+        <section><h3>Kinematic tree</h3><pre class="tree" id="urdfTree"></pre></section>
+        <section><h3>Joints</h3><table class="t" id="urdfJoints"></table></section>
+        <section><h3>Links</h3><table class="t" id="urdfLinks"></table></section>
+        <section><h3>Static load per pose</h3><table class="t" id="urdfLoads"></table>
+          <p class="note">Standing on all four feet on flat ground, from the URDF masses (a battery or other parts that
+            are not in the URDF change it). Centre of mass: + = in front of the middle of the feet. The legs behind the
+            centre of mass carry more: in the original stand the back calves hold twice the torque of the front ones.
+            MX-64 stall torque: about 6 N·m at 12 V.</p></section>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="card"><div class="head"><h2>Alerts</h2><button id="clearErrors" class="small warn" style="display:none"
+    title="Reboot the motors that report an error (Protocol 2.0) or give them their torque back (Protocol 1.0)">Clear errors</button></div><div id="alerts"></div></div>
+  <div class="card"><div class="head"><h2>Log</h2></div><div id="log"></div></div>
+</footer>
+<div id="toasts"></div>
+<dialog id="infoDialog"><pre class="tree" id="infoText"></pre><div class="row" style="justify-content:flex-end;margin-top:8px">
+  <button onclick="this.closest('dialog').close()">Close</button></div></dialog>
+<script type="module" src="/web/app.js"></script>
+</body>
+</html>

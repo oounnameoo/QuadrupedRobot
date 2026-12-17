@@ -1,0 +1,4 @@
+# Rumi control:  python -m pip install -r requirements.txt
+dynamixel-sdk>=4.1,<5    # official ROBOTIS Dynamixel SDK (tested with 4.1.0)
+pyserial>=3.5            # serial port / USB-RS485 adapter access
+pyyaml>=6.0              # optional: assign_motor.yaml is also read without it

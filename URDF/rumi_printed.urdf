@@ -1,0 +1,614 @@
+<?xml version="1.0"?>
+<robot name="rumi_printed">
+  <link name="body">
+    <inertial>
+      <origin xyz="-0.132091 -0.0516683 -2.23906e-05" rpy="0 0 0"/>
+      <mass value="0.839943"/>
+      <inertia ixx="0.00138656" ixy="-0.000347453" ixz="-1.55952e-07" iyy="0.0138315" iyz="1.26859e-06" izz="0.0148227"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 -0 0"/>
+      <geometry><mesh filename="meshes/body_front.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="body_front"><color rgba="0.85 0.87 0.9 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 -0 0"/>
+      <geometry><mesh filename="meshes/body_rear.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="body_rear"><color rgba="0.85 0.87 0.9 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 -0 0"/>
+      <geometry><mesh filename="meshes/splice_top.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="splice_top"><color rgba="0.95 0.76 0.06 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 -0 0"/>
+      <geometry><mesh filename="meshes/splice_bottom.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="splice_bottom"><color rgba="0.95 0.76 0.06 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 1.5708 0"/>
+      <geometry><mesh filename="meshes/motor.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="motor"><color rgba="0.12 0.12 0.12 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="-0.280686 0 0" rpy="0 1.5708 -0"/>
+      <geometry><mesh filename="meshes/motor.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="motor"><color rgba="0.12 0.12 0.12 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="-0.280686 -0.1096 -0" rpy="0 -1.5708 -3.14159"/>
+      <geometry><mesh filename="meshes/motor.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="motor"><color rgba="0.12 0.12 0.12 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="1e-07 -0.1096 -0" rpy="0 -1.5708 -3.14159"/>
+      <geometry><mesh filename="meshes/motor.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="motor"><color rgba="0.12 0.12 0.12 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="-0.02 0 0" rpy="0 1.5708 -3.14159"/>
+      <geometry><mesh filename="meshes/hip_roll_bushing_x4.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="hip_roll_bushing_x4"><color rgba="0.18 0.8 0.44 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="-0.300686 0 0" rpy="0 1.5708 -3.14159"/>
+      <geometry><mesh filename="meshes/hip_roll_bushing_x4.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="hip_roll_bushing_x4"><color rgba="0.18 0.8 0.44 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="-0.300686 -0.1096 0" rpy="0 -1.5708 -1.22465e-16"/>
+      <geometry><mesh filename="meshes/hip_roll_bushing_x4.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="hip_roll_bushing_x4"><color rgba="0.18 0.8 0.44 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="-0.0199999 -0.1096 0" rpy="0 -1.5708 -1.22465e-16"/>
+      <geometry><mesh filename="meshes/hip_roll_bushing_x4.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="hip_roll_bushing_x4"><color rgba="0.18 0.8 0.44 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="-0.14 -0.054 0" rpy="0 1.5708 -0"/>
+      <geometry><cylinder radius="0.04" length="0.28"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.28 -0.054 -3.10862e-17" rpy="0 1.5708 -0"/>
+      <geometry><sphere radius="0.04"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.054 3.10862e-17" rpy="0 1.5708 -0"/>
+      <geometry><sphere radius="0.04"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.055 0" rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="0.035" length="0.09"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.01 -9.99201e-18" rpy="1.5708 0 0"/>
+      <geometry><sphere radius="0.035"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.1 9.99201e-18" rpy="1.5708 0 0"/>
+      <geometry><sphere radius="0.035"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.28 -0.055 0" rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="0.035" length="0.09"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.28 -0.01 -9.99201e-18" rpy="1.5708 0 0"/>
+      <geometry><sphere radius="0.035"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.28 -0.1 9.99201e-18" rpy="1.5708 0 0"/>
+      <geometry><sphere radius="0.035"/></geometry>
+    </collision>
+  </link>
+  <link name="FL_hip">
+    <inertial>
+      <origin xyz="2.62097e-18 0.0189122 6.55242e-19" rpy="0 0 0"/>
+      <mass value="0.0171014"/>
+      <inertia ixx="4.68937e-06" ixy="8.47684e-22" ixz="-6.7846e-23" iyy="1.11359e-05" iyz="6.55596e-23" izz="1.31997e-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 -0 0"/>
+      <geometry><mesh filename="meshes/coupler_v2.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="coupler_v2"><color rgba="1 0.45 0.14 1"/></material>
+    </visual>
+  </link>
+  <link name="FL_thigh">
+    <inertial>
+      <origin xyz="-0.0963055 0.000340267 -0.0103038" rpy="0 0 0"/>
+      <mass value="0.341435"/>
+      <inertia ixx="0.000172428" ixy="-3.12196e-07" ixz="-0.000352124" iyy="0.00256996" iyz="1.14334e-06" izz="0.0025219"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 -0 0"/>
+      <geometry><mesh filename="meshes/upper_leg_no_motor_v2.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="upper_leg_no_motor_v2"><color rgba="0.85 0.87 0.9 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 -1.5708 -1.5708"/>
+      <geometry><mesh filename="meshes/motor.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="motor"><color rgba="0.12 0.12 0.12 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="-0.202139 0 -0.0383022" rpy="-1.5708 0.750494 0"/>
+      <geometry><mesh filename="meshes/motor.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="motor"><color rgba="0.12 0.12 0.12 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="-0.202139 -0.02 -0.0383022" rpy="1.5708 0.750494 0"/>
+      <geometry><mesh filename="meshes/knee_bushing_x4.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="knee_bushing_x4"><color rgba="0.18 0.8 0.44 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="-0.08 0 0.0025" rpy="3.14159 1.53956 3.14159"/>
+      <geometry><cylinder radius="0.025" length="0.160078"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.16 0 0.005" rpy="3.14159 1.53956 3.14159"/>
+      <geometry><sphere radius="0.025"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 3.90313e-18" rpy="3.14159 1.53956 3.14159"/>
+      <geometry><sphere radius="0.025"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.18 0 -0.0165" rpy="0 0.749269 0"/>
+      <geometry><cylinder radius="0.025" length="0.0587282"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.2 0 -0.038" rpy="0 0.749269 0"/>
+      <geometry><sphere radius="0.025"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.16 0 0.005" rpy="0 0.749269 0"/>
+      <geometry><sphere radius="0.025"/></geometry>
+    </collision>
+  </link>
+  <link name="FL_calf">
+    <inertial>
+      <origin xyz="0.108909 3.68452e-07 -0.0148138" rpy="0 0 0"/>
+      <mass value="0.0996297"/>
+      <inertia ixx="6.89737e-05" ixy="4.88809e-09" ixz="9.33912e-05" iyy="0.000489129" iyz="-2.36485e-10" izz="0.0004897"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 -0 0"/>
+      <geometry><mesh filename="meshes/lower_leg_v2.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="lower_leg_v2"><color rgba="0.85 0.87 0.9 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0.065 0 -0.00925" rpy="0 -1.46732 0"/>
+      <geometry><cylinder radius="0.02" length="0.130699"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.13 0 -0.016" rpy="0 -1.46732 0"/>
+      <geometry><sphere radius="0.02"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="1.38778e-17 0 -0.0025" rpy="0 -1.46732 0"/>
+      <geometry><sphere radius="0.02"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.16 0 -0.0265" rpy="0 -1.16893 0"/>
+      <geometry><cylinder radius="0.02" length="0.0434626"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.18 0 -0.035" rpy="0 -1.16893 0"/>
+      <geometry><sphere radius="0.02"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.14 0 -0.018" rpy="0 -1.16893 0"/>
+      <geometry><sphere radius="0.02"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.20216 0 -0.04446" rpy="0 -0 0"/>
+      <geometry><sphere radius="0.02"/></geometry>
+    </collision>
+  </link>
+  <link name="FR_hip">
+    <inertial>
+      <origin xyz="2.62097e-18 0.0189122 6.55242e-19" rpy="0 0 0"/>
+      <mass value="0.0171014"/>
+      <inertia ixx="4.68937e-06" ixy="8.47684e-22" ixz="-6.7846e-23" iyy="1.11359e-05" iyz="6.55596e-23" izz="1.31997e-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 -0 0"/>
+      <geometry><mesh filename="meshes/coupler_v2.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="coupler_v2"><color rgba="1 0.45 0.14 1"/></material>
+    </visual>
+  </link>
+  <link name="FR_thigh">
+    <inertial>
+      <origin xyz="-0.0963055 0.000340267 -0.0103038" rpy="0 0 0"/>
+      <mass value="0.341435"/>
+      <inertia ixx="0.000172428" ixy="-3.12196e-07" ixz="-0.000352124" iyy="0.00256996" iyz="1.14334e-06" izz="0.0025219"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 -0 0"/>
+      <geometry><mesh filename="meshes/upper_leg_no_motor_v2.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="upper_leg_no_motor_v2"><color rgba="0.85 0.87 0.9 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 -1.5708 -1.5708"/>
+      <geometry><mesh filename="meshes/motor.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="motor"><color rgba="0.12 0.12 0.12 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="-0.202139 0 -0.0383022" rpy="-1.5708 0.750494 0"/>
+      <geometry><mesh filename="meshes/motor.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="motor"><color rgba="0.12 0.12 0.12 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="-0.202139 -0.02 -0.0383022" rpy="1.5708 0.750494 0"/>
+      <geometry><mesh filename="meshes/knee_bushing_x4.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="knee_bushing_x4"><color rgba="0.18 0.8 0.44 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="-0.08 0 0.0025" rpy="3.14159 1.53956 3.14159"/>
+      <geometry><cylinder radius="0.025" length="0.160078"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.16 0 0.005" rpy="3.14159 1.53956 3.14159"/>
+      <geometry><sphere radius="0.025"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 3.90313e-18" rpy="3.14159 1.53956 3.14159"/>
+      <geometry><sphere radius="0.025"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.18 0 -0.0165" rpy="0 0.749269 0"/>
+      <geometry><cylinder radius="0.025" length="0.0587282"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.2 0 -0.038" rpy="0 0.749269 0"/>
+      <geometry><sphere radius="0.025"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.16 0 0.005" rpy="0 0.749269 0"/>
+      <geometry><sphere radius="0.025"/></geometry>
+    </collision>
+  </link>
+  <link name="FR_calf">
+    <inertial>
+      <origin xyz="0.108909 3.68452e-07 -0.0148138" rpy="0 0 0"/>
+      <mass value="0.0996297"/>
+      <inertia ixx="6.89737e-05" ixy="4.88809e-09" ixz="9.33912e-05" iyy="0.000489129" iyz="-2.36485e-10" izz="0.0004897"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 -0 0"/>
+      <geometry><mesh filename="meshes/lower_leg_v2.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="lower_leg_v2"><color rgba="0.85 0.87 0.9 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0.065 0 -0.00925" rpy="0 -1.46732 0"/>
+      <geometry><cylinder radius="0.02" length="0.130699"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.13 0 -0.016" rpy="0 -1.46732 0"/>
+      <geometry><sphere radius="0.02"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="1.38778e-17 0 -0.0025" rpy="0 -1.46732 0"/>
+      <geometry><sphere radius="0.02"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.16 0 -0.0265" rpy="0 -1.16893 0"/>
+      <geometry><cylinder radius="0.02" length="0.0434626"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.18 0 -0.035" rpy="0 -1.16893 0"/>
+      <geometry><sphere radius="0.02"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.14 0 -0.018" rpy="0 -1.16893 0"/>
+      <geometry><sphere radius="0.02"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.20216 0 -0.04446" rpy="0 -0 0"/>
+      <geometry><sphere radius="0.02"/></geometry>
+    </collision>
+  </link>
+  <link name="BL_hip">
+    <inertial>
+      <origin xyz="2.62097e-18 0.0189122 6.55242e-19" rpy="0 0 0"/>
+      <mass value="0.0171014"/>
+      <inertia ixx="4.68937e-06" ixy="8.47684e-22" ixz="-6.7846e-23" iyy="1.11359e-05" iyz="6.55596e-23" izz="1.31997e-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 -0 0"/>
+      <geometry><mesh filename="meshes/coupler_v2.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="coupler_v2"><color rgba="1 0.45 0.14 1"/></material>
+    </visual>
+  </link>
+  <link name="BL_thigh">
+    <inertial>
+      <origin xyz="-0.0963055 0.000340267 -0.0103038" rpy="0 0 0"/>
+      <mass value="0.341435"/>
+      <inertia ixx="0.000172428" ixy="-3.12196e-07" ixz="-0.000352124" iyy="0.00256996" iyz="1.14334e-06" izz="0.0025219"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 -0 0"/>
+      <geometry><mesh filename="meshes/upper_leg_no_motor_v2.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="upper_leg_no_motor_v2"><color rgba="0.85 0.87 0.9 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 -1.5708 -1.5708"/>
+      <geometry><mesh filename="meshes/motor.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="motor"><color rgba="0.12 0.12 0.12 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="-0.202139 0 -0.0383022" rpy="-1.5708 0.750494 0"/>
+      <geometry><mesh filename="meshes/motor.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="motor"><color rgba="0.12 0.12 0.12 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="-0.202139 -0.02 -0.0383022" rpy="1.5708 0.750494 0"/>
+      <geometry><mesh filename="meshes/knee_bushing_x4.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="knee_bushing_x4"><color rgba="0.18 0.8 0.44 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="-0.08 0 0.0025" rpy="3.14159 1.53956 3.14159"/>
+      <geometry><cylinder radius="0.025" length="0.160078"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.16 0 0.005" rpy="3.14159 1.53956 3.14159"/>
+      <geometry><sphere radius="0.025"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 3.90313e-18" rpy="3.14159 1.53956 3.14159"/>
+      <geometry><sphere radius="0.025"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.18 0 -0.0165" rpy="0 0.749269 0"/>
+      <geometry><cylinder radius="0.025" length="0.0587282"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.2 0 -0.038" rpy="0 0.749269 0"/>
+      <geometry><sphere radius="0.025"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.16 0 0.005" rpy="0 0.749269 0"/>
+      <geometry><sphere radius="0.025"/></geometry>
+    </collision>
+  </link>
+  <link name="BL_calf">
+    <inertial>
+      <origin xyz="0.108909 3.68452e-07 -0.0148138" rpy="0 0 0"/>
+      <mass value="0.0996297"/>
+      <inertia ixx="6.89737e-05" ixy="4.88809e-09" ixz="9.33912e-05" iyy="0.000489129" iyz="-2.36485e-10" izz="0.0004897"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 -0 0"/>
+      <geometry><mesh filename="meshes/lower_leg_v2.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="lower_leg_v2"><color rgba="0.85 0.87 0.9 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0.065 0 -0.00925" rpy="0 -1.46732 0"/>
+      <geometry><cylinder radius="0.02" length="0.130699"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.13 0 -0.016" rpy="0 -1.46732 0"/>
+      <geometry><sphere radius="0.02"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="1.38778e-17 0 -0.0025" rpy="0 -1.46732 0"/>
+      <geometry><sphere radius="0.02"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.16 0 -0.0265" rpy="0 -1.16893 0"/>
+      <geometry><cylinder radius="0.02" length="0.0434626"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.18 0 -0.035" rpy="0 -1.16893 0"/>
+      <geometry><sphere radius="0.02"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.14 0 -0.018" rpy="0 -1.16893 0"/>
+      <geometry><sphere radius="0.02"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.20216 0 -0.04446" rpy="0 -0 0"/>
+      <geometry><sphere radius="0.02"/></geometry>
+    </collision>
+  </link>
+  <link name="BR_hip">
+    <inertial>
+      <origin xyz="2.62097e-18 0.0189122 6.55242e-19" rpy="0 0 0"/>
+      <mass value="0.0171014"/>
+      <inertia ixx="4.68937e-06" ixy="8.47684e-22" ixz="-6.7846e-23" iyy="1.11359e-05" iyz="6.55596e-23" izz="1.31997e-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 -0 0"/>
+      <geometry><mesh filename="meshes/coupler_v2.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="coupler_v2"><color rgba="1 0.45 0.14 1"/></material>
+    </visual>
+  </link>
+  <link name="BR_thigh">
+    <inertial>
+      <origin xyz="-0.0963055 0.000340267 -0.0103038" rpy="0 0 0"/>
+      <mass value="0.341435"/>
+      <inertia ixx="0.000172428" ixy="-3.12196e-07" ixz="-0.000352124" iyy="0.00256996" iyz="1.14334e-06" izz="0.0025219"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 -0 0"/>
+      <geometry><mesh filename="meshes/upper_leg_no_motor_v2.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="upper_leg_no_motor_v2"><color rgba="0.85 0.87 0.9 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 -1.5708 -1.5708"/>
+      <geometry><mesh filename="meshes/motor.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="motor"><color rgba="0.12 0.12 0.12 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="-0.202139 0 -0.0383022" rpy="-1.5708 0.750494 0"/>
+      <geometry><mesh filename="meshes/motor.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="motor"><color rgba="0.12 0.12 0.12 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="-0.202139 -0.02 -0.0383022" rpy="1.5708 0.750494 0"/>
+      <geometry><mesh filename="meshes/knee_bushing_x4.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="knee_bushing_x4"><color rgba="0.18 0.8 0.44 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="-0.08 0 0.0025" rpy="3.14159 1.53956 3.14159"/>
+      <geometry><cylinder radius="0.025" length="0.160078"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.16 0 0.005" rpy="3.14159 1.53956 3.14159"/>
+      <geometry><sphere radius="0.025"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 3.90313e-18" rpy="3.14159 1.53956 3.14159"/>
+      <geometry><sphere radius="0.025"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.18 0 -0.0165" rpy="0 0.749269 0"/>
+      <geometry><cylinder radius="0.025" length="0.0587282"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.2 0 -0.038" rpy="0 0.749269 0"/>
+      <geometry><sphere radius="0.025"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.16 0 0.005" rpy="0 0.749269 0"/>
+      <geometry><sphere radius="0.025"/></geometry>
+    </collision>
+  </link>
+  <link name="BR_calf">
+    <inertial>
+      <origin xyz="0.108909 3.68452e-07 -0.0148138" rpy="0 0 0"/>
+      <mass value="0.0996297"/>
+      <inertia ixx="6.89737e-05" ixy="4.88809e-09" ixz="9.33912e-05" iyy="0.000489129" iyz="-2.36485e-10" izz="0.0004897"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 -0 0"/>
+      <geometry><mesh filename="meshes/lower_leg_v2.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="lower_leg_v2"><color rgba="0.85 0.87 0.9 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0.065 0 -0.00925" rpy="0 -1.46732 0"/>
+      <geometry><cylinder radius="0.02" length="0.130699"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.13 0 -0.016" rpy="0 -1.46732 0"/>
+      <geometry><sphere radius="0.02"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="1.38778e-17 0 -0.0025" rpy="0 -1.46732 0"/>
+      <geometry><sphere radius="0.02"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.16 0 -0.0265" rpy="0 -1.16893 0"/>
+      <geometry><cylinder radius="0.02" length="0.0434626"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.18 0 -0.035" rpy="0 -1.16893 0"/>
+      <geometry><sphere radius="0.02"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.14 0 -0.018" rpy="0 -1.16893 0"/>
+      <geometry><sphere radius="0.02"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.20216 0 -0.04446" rpy="0 -0 0"/>
+      <geometry><sphere radius="0.02"/></geometry>
+    </collision>
+  </link>
+  <joint name="FL_hip_joint" type="revolute">
+    <parent link="body"/>
+    <child link="FL_hip"/>
+    <origin xyz="0 0 0" rpy="0 -0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.52" upper="0.48" effort="6" velocity="6"/>
+    <dynamics damping="0.59436" friction="0.001"/>
+  </joint>
+  <joint name="FL_thigh_joint" type="revolute">
+    <parent link="FL_hip"/>
+    <child link="FL_thigh"/>
+    <origin xyz="0 0.0595 0" rpy="0 -0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.22" upper="0.68" effort="6" velocity="6"/>
+    <dynamics damping="0.59436" friction="0.001"/>
+  </joint>
+  <joint name="FL_calf_joint" type="revolute">
+    <parent link="FL_thigh"/>
+    <child link="FL_calf"/>
+    <origin xyz="-0.20214 0 -0.038" rpy="0 -0 0"/>
+    <axis xyz="0 -1 0"/>
+    <limit lower="-1.51" upper="0.1" effort="6" velocity="6"/>
+    <dynamics damping="0.59436" friction="0.001"/>
+  </joint>
+  <joint name="FR_hip_joint" type="revolute">
+    <parent link="body"/>
+    <child link="FR_hip"/>
+    <origin xyz="0 -0.1096 0" rpy="3.14159 -0 0"/>
+    <axis xyz="-1 0 0"/>
+    <limit lower="-0.52" upper="0.48" effort="6" velocity="6"/>
+    <dynamics damping="0.59436" friction="0.001"/>
+  </joint>
+  <joint name="FR_thigh_joint" type="revolute">
+    <parent link="FR_hip"/>
+    <child link="FR_thigh"/>
+    <origin xyz="0 0.0595 0" rpy="3.14159 -0 0"/>
+    <axis xyz="0 -1 0"/>
+    <limit lower="-1.22" upper="1.22" effort="6" velocity="6"/>
+    <dynamics damping="0.59436" friction="0.001"/>
+  </joint>
+  <joint name="FR_calf_joint" type="revolute">
+    <parent link="FR_thigh"/>
+    <child link="FR_calf"/>
+    <origin xyz="-0.20214 0 -0.038" rpy="0 -0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-0.1" upper="1.51" effort="6" velocity="6"/>
+    <dynamics damping="0.59436" friction="0.001"/>
+  </joint>
+  <joint name="BL_hip_joint" type="revolute">
+    <parent link="body"/>
+    <child link="BL_hip"/>
+    <origin xyz="-0.2806 0 0" rpy="0 -0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.52" upper="0.48" effort="6" velocity="6"/>
+    <dynamics damping="0.59436" friction="0.001"/>
+  </joint>
+  <joint name="BL_thigh_joint" type="revolute">
+    <parent link="BL_hip"/>
+    <child link="BL_thigh"/>
+    <origin xyz="0 0.0595 0" rpy="0 -0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.22" upper="1.22" effort="6" velocity="6"/>
+    <dynamics damping="0.59436" friction="0.001"/>
+  </joint>
+  <joint name="BL_calf_joint" type="revolute">
+    <parent link="BL_thigh"/>
+    <child link="BL_calf"/>
+    <origin xyz="-0.20214 0 -0.038" rpy="0 -0 0"/>
+    <axis xyz="0 -1 0"/>
+    <limit lower="-1.51" upper="0.1" effort="6" velocity="6"/>
+    <dynamics damping="0.59436" friction="0.001"/>
+  </joint>
+  <joint name="BR_hip_joint" type="revolute">
+    <parent link="body"/>
+    <child link="BR_hip"/>
+    <origin xyz="-0.2806 -0.1096 0" rpy="3.14159 -0 0"/>
+    <axis xyz="-1 0 0"/>
+    <limit lower="-0.52" upper="0.48" effort="6" velocity="6"/>
+    <dynamics damping="0.59436" friction="0.001"/>
+  </joint>
+  <joint name="BR_thigh_joint" type="revolute">
+    <parent link="BR_hip"/>
+    <child link="BR_thigh"/>
+    <origin xyz="0 0.0595 0" rpy="3.14159 -0 0"/>
+    <axis xyz="0 -1 0"/>
+    <limit lower="-1.22" upper="1.22" effort="6" velocity="6"/>
+    <dynamics damping="0.59436" friction="0.001"/>
+  </joint>
+  <joint name="BR_calf_joint" type="revolute">
+    <parent link="BR_thigh"/>
+    <child link="BR_calf"/>
+    <origin xyz="-0.20214 0 -0.038" rpy="0 -0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-0.1" upper="1.51" effort="6" velocity="6"/>
+    <dynamics damping="0.59436" friction="0.001"/>
+  </joint>
+</robot>

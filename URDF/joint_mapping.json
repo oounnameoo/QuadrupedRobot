@@ -1,0 +1,98 @@
+{
+  "FL_hip_joint": {
+    "joint": "FL_hip_joint",
+    "dxl_id": 4,
+    "zero_deg": 226.934,
+    "direction": 1,
+    "gear_ratio": 1.0,
+    "calibrated": true
+  },
+  "FL_thigh_joint": {
+    "joint": "FL_thigh_joint",
+    "dxl_id": 5,
+    "zero_deg": 39.814,
+    "direction": 1,
+    "gear_ratio": 1.0,
+    "calibrated": true
+  },
+  "FL_calf_joint": {
+    "joint": "FL_calf_joint",
+    "dxl_id": 6,
+    "zero_deg": 54.404,
+    "direction": -1,
+    "gear_ratio": 1.0,
+    "calibrated": true
+  },
+  "FR_hip_joint": {
+    "joint": "FR_hip_joint",
+    "dxl_id": 3,
+    "zero_deg": 90.088,
+    "direction": -1,
+    "gear_ratio": 1.0,
+    "calibrated": true
+  },
+  "FR_thigh_joint": {
+    "joint": "FR_thigh_joint",
+    "dxl_id": 2,
+    "zero_deg": 320.186,
+    "direction": 1,
+    "gear_ratio": 1.0,
+    "calibrated": true
+  },
+  "FR_calf_joint": {
+    "joint": "FR_calf_joint",
+    "dxl_id": 1,
+    "zero_deg": 227.109,
+    "direction": -1,
+    "gear_ratio": 1.0,
+    "calibrated": true
+  },
+  "BL_hip_joint": {
+    "joint": "BL_hip_joint",
+    "dxl_id": 10,
+    "zero_deg": 1.318,
+    "direction": 1,
+    "gear_ratio": 1.0,
+    "calibrated": true
+  },
+  "BL_thigh_joint": {
+    "joint": "BL_thigh_joint",
+    "dxl_id": 11,
+    "zero_deg": 85.518,
+    "direction": 1,
+    "gear_ratio": 1.0,
+    "calibrated": true
+  },
+  "BL_calf_joint": {
+    "joint": "BL_calf_joint",
+    "dxl_id": 12,
+    "zero_deg": 133.682,
+    "direction": -1,
+    "gear_ratio": 1.0,
+    "calibrated": true
+  },
+  "BR_hip_joint": {
+    "joint": "BR_hip_joint",
+    "dxl_id": 7,
+    "zero_deg": 269.385,
+    "direction": -1,
+    "gear_ratio": 1.0,
+    "calibrated": true
+  },
+  "BR_thigh_joint": {
+    "joint": "BR_thigh_joint",
+    "dxl_id": 8,
+    "zero_deg": 49.307,
+    "direction": 1,
+    "gear_ratio": 1.0,
+    "calibrated": true
+  },
+  "BR_calf_joint": {
+    "joint": "BR_calf_joint",
+    "dxl_id": 9,
+    "zero_deg": 273.604,
+    "direction": -1,
+    "gear_ratio": 1.0,
+    "calibrated": true
+  }
+}
